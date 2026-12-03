@@ -76,9 +76,20 @@ GO
 --------------------------------------------------------------------------------
 */
 
-CREATE SCHEMA gold;
-
-PRINT 'Gold schema created successfully.';
+IF NOT EXISTS (
+    SELECT 1
+    FROM sys.schemas
+    WHERE name = 'gold'
+)
+BEGIN
+    EXEC('CREATE SCHEMA gold');
+    PRINT 'Gold schema created successfully.';
+END
+ELSE
+BEGIN
+    PRINT 'Gold schema already exists.';
+END;
 GO
+
 
 
