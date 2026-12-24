@@ -9,7 +9,7 @@ SELECT SUM(order_item_quantity) AS Total_items_sold FROM gold.fact_order_items
 --Total profit
 SELECT SUM(order_profit_per_order) AS Total_profit FROM gold.fact_order_items
 --The average selling price
-SELECT AVG(product_price) AS Avg_price FROM gold.dim_product
+SELECT AVG(product_price) AS Avg_list_price FROM gold.dim_product
 
 --The total orders
 SELECT COUNT(order_id) AS total_orders FROM gold.fact_order_items
@@ -17,7 +17,7 @@ SELECT COUNT(order_id) AS total_orders FROM gold.fact_order_items
 SELECT COUNT(DISTINCT order_id) AS total_orders FROM gold.fact_order_items
 
 --Total order items
-SELECT COUNT(DISTINCT order_item_id) AS total_orders FROM gold.fact_order_items
+SELECT COUNT(DISTINCT order_item_id) AS total_order_iems FROM gold.fact_order_items
 
 --Total products
 SELECT COUNT(product_card_id) FROM gold.dim_product
@@ -34,7 +34,7 @@ SELECT 'Total_Quantity',SUM(order_item_quantity)  FROM gold.fact_order_items
 UNION ALL
 SELECT 'Total_Profit', SUM(order_profit_per_order)  FROM gold.fact_order_items
 UNION ALL
-SELECT 'Avg_Price',AVG(product_price)  FROM gold.dim_product
+SELECT 'Avg_List_Price',AVG(product_price)  FROM gold.dim_product
 UNION ALL
 SELECT 'Total_Orders', COUNT(DISTINCT order_id) FROM gold.fact_order_items
 UNION ALL
